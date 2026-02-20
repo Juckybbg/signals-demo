@@ -1,0 +1,17 @@
+<h1>Angular Signals Demo</h1>
+    
+<!-- input-Signal: Initialwert vom Parent -->
+ <h3>Vom Parent zum Child:</h3>
+<counter [initialCount]="parentCount()"></counter>
+<button (click)="parentCount.set(parentCount() + 1)">Parent +1</button>
+
+<!-- output-Signal: Empfängt Updates vom Child -->
+ <h3>Vom Child zum Parent:</h3>
+ <counter (countChanged)="receivedCount.set($event)"></counter>
+<p>Empfangener Wert (output): {{ receivedCount() }}</p>
+
+<!-- model-Signal: Two-Way-Binding -->
+ <h3>Two-Way-Binding:</h3>
+<counter [(count)]="sharedCount"></counter>
+<p>Gemeinsamer Wert (model): {{ sharedCount() }}</p>
+
